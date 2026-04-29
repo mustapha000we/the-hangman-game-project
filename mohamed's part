@@ -1,0 +1,45 @@
+BeginDrawing();
+        ClearBackground(RAYWHITE);
+
+        if (state == INPUT)
+        {
+            DrawText("PLAYER 1: Enter Word", 200, 100, 30, DARKGRAY);
+            DrawText("(Press ENTER to confirm)", 200, 140, 20, GRAY);
+
+            // إخفاء الكلمة أثناء الإدخال
+            char hidden[64];
+            for (int i = 0; i < inputLen; i++) hidden[i] = '*';
+            hidden[inputLen] = '\0';
+
+            DrawText(hidden, 300, 250, 40, BLACK);
+else if (state == PLAY)
+        {
+            DrawText("PLAYER 2: Guess", 250, 50, 30, DARKGRAY);
+
+            DrawText(TextFormat("Lives: %d", lives), 50, 50, 20, RED);
+            DrawText(TextFormat("Guessed: %s", guessed), 50, 80, 20, BLUE);
+
+            DrawHangman(lives);
+            DrawWord();
+        }
+
+        else if (state == WIN)
+        {
+            DrawText("YOU WIN!", 300, 250, 40, GREEN);
+            DrawText(secret, 300, 320, 30, BLACK);
+            DrawText("Press R to restart", 260, 380, 20, GRAY);
+        }
+
+        else if (state == LOSE)
+        {
+            DrawText("GAME OVER", 280, 250, 40, RED);
+            DrawText(TextFormat("Word: %s", secret), 260, 320, 30, BLACK);
+            DrawText("Press R to restart", 260, 380, 20, GRAY);
+        }
+
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;
+}
