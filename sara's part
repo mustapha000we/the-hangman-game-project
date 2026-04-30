@@ -1,4 +1,5 @@
-#include "raylib.h"
+// === PART 1: LINES 1-39 ===
+#include <raylib.h>
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
@@ -6,35 +7,33 @@
 #define MAX_WORD 32
 #define MAX_LIVES 6
 
-// حالات اللعبة
 typedef enum { INPUT, PLAY, WIN, LOSE } GameState;
 
-// متغيرات اللعبة
 char secret[MAX_WORD] = {0};
 char display[MAX_WORD] = {0};
 char guessed[27] = {0};
-
 int guessedCount = 0;
 int lives = MAX_LIVES;
-
 GameState state = INPUT;
 
-// تهيئة اللعبة
+// AUDIO: Sound variables
+Sound soundSelect;
+Sound soundCorrect;
+Sound soundWrong;
+Sound soundWin;
+Sound soundLose;
+
 void InitGame()
 {
     int len = strlen(secret);
-
     for (int i = 0; i < len; i++)
     {
-        if (secret[i] == ' ')
-            display[i] = ' ';
-        else
-            display[i] = '_';
+        display[i] = (secret[i] == ' ') ? ' ' : '_';
     }
     display[len] = '\0';
-
     guessedCount = 0;
     guessed[0] = '\0';
     lives = MAX_LIVES;
 }
+
 
