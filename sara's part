@@ -1,4 +1,4 @@
-// === PART 1: LINES 1-39 ===
+// === PART 1
 #include <raylib.h>
 #include <stdio.h>
 #include <string.h>
