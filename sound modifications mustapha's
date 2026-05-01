@@ -1,64 +1,64 @@
 // === AUDIO VARIABLES 
-Sound soundCorrect;    // حرف صحيح
-Sound soundWrong;      // حرف خطأ
-Sound soundWin;        // فوز
-Sound soundLose;       // خسارة
-Sound soundSelect;     // ضغط زر
+Sound soundCorrect;    
+Sound soundWrong;      
+Sound soundWin;        
+Sound soundLose;       
+Sound soundSelect;     
 int main()
 {
     InitWindow(800, 600, "Hangman Final Game");
     SetTargetFPS(60);
 
-    // 🎵 1. Initialize audio system (REQUIRED)
+   
     InitAudioDevice();
 
-    // 🎵 2. Load your sound files (place these in your project folder)
-    soundSelect = LoadSound("select.wav");   // key press
-    soundCorrect = LoadSound("correct.wav"); // correct guess
-    soundWrong = LoadSound("wrong.wav");     // wrong guess
-    soundWin = LoadSound("win.wav");         // victory
-    soundLose = LoadSound("lose.wav");       // game over
+    
+    soundSelect = LoadSound("select.wav");  
+    soundCorrect = LoadSound("correct.wav");
+    soundWrong = LoadSound("wrong.wav");     
+    soundWin = LoadSound("win.wav");        
+    soundLose = LoadSound("lose.wav");       
 
     int inputLen = 0;
-    // ... rest of your code
+   
 if (IsKeyPressed(k))
 {
     char c = 'A' + (k - KEY_A);
     int result = CheckGuess(c);
 
     if (result == 1) {
-        PlaySound(soundCorrect); // 🔊 حرف صحيح
+        PlaySound(soundCorrect); 
     }
     else if (result == 0) {
-        PlaySound(soundWrong);   // 🔊 حرف خطأ
+        PlaySound(soundWrong);   
         lives--;
     }
-    // result == 2 means already guessed – optional: play a "beep" if you want
+ 
 
     if (IsWin()) {
-        PlaySound(soundWin);     // 🔊 فوز
+        PlaySound(soundWin);     
         state = WIN;
     }
     if (lives <= 0) {
-        PlaySound(soundLose);    // 🔊 خسارة
+        PlaySound(soundLose);    
         state = LOSE;
     }
 }
 if (IsKeyPressed(KEY_R))
 {
-    PlaySound(soundSelect); // 🔊 optional feedback
+    PlaySound(soundSelect); 
     memset(secret, 0, MAX_WORD);
     inputLen = 0;
     state = INPUT;
 }
-    // 🎵 Cleanup: Unload sounds and close audio
+    
     UnloadSound(soundSelect);
     UnloadSound(soundCorrect);
     UnloadSound(soundWrong);
     UnloadSound(soundWin);
     UnloadSound(soundLose);
     
-    CloseAudioDevice(); // ⚠️ MUST be called before CloseWindow()
+    CloseAudioDevice(); 
     CloseWindow();
     return 0;
 }
